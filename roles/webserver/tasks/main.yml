@@ -1,0 +1,9 @@
+- name: Installation du serveur web
+  package:
+    name: "{{ web_pkg }}"
+    state: present
+
+- name: Copier et extraire le livrable
+  unarchive:
+    src: mon_site.tar.gz  # Plus besoin du ../files/
+    dest: /var/www/html/

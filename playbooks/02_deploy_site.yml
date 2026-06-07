@@ -1,0 +1,10 @@
+---
+- name: Déploiement du livrable
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Copier et extraire le livrable
+      unarchive:
+        src: ../files/mon_site.tar.gz  # Ton fichier source local
+        dest: /var/www/html/           # La destination sur le serveur
+        remote_src: no                 # 'no' signifie que le fichier est sur ton serveur Ansible

@@ -1,0 +1,14 @@
+---
+- name: Configuration de l'environnement Web
+  hosts: webservers
+  become: yes
+  vars:
+    web_pkg: "{{ 'apache2' if ansible_os_family == 'Debian' else 'httpd' }}"
+    web_svc: "{{ 'apache2' if ansible_os_family == 'Debian' else 'httpd' }}"
+
+  tasks:
+    - name: Installation du serveur web
+      package:
+        name: "{{ web_pkg }}"
+        state: present
+        update_cache: yes
